@@ -1,13 +1,12 @@
 class Solution:
     def subArrayRanges(self, nums: list[int]) -> int:
-
-        def maxima(nums):  # the sum of max over all subarrays
-            total, stack = 0, [-1]  # indices, their values go down
+        def maxima(nums): 
+            total, stack = 0, [-1]
             for r, x in enumerate([*nums, inf]):
                 while len(stack) > 1 and nums[stack[-1]] <= x:
                     i = stack.pop()
                     l = stack[-1]
-                    total += nums[i] * (i - l) * (r - i)  # nums[i] is the max between l and r
+                    total += nums[i] * (i - l) * (r - i)
                 stack.append(r)
             return total
 
